@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <title>Masala Business Manager</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>مصالحہ بزنس مینیجر</h1>
+    <p>اسٹاک، خریداری، فروخت اور حساب کتاب</p>
+  </div>
+  <span class="brand">MASALA APP</span>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="dashboard">ڈیش بورڈ</button>
+  <button class="tab" data-tab="products">مصنوعات</button>
+  <button class="tab" data-tab="purchase">خریداری</button>
+  <button class="tab" data-tab="sale">فروخت</button>
+  <button class="tab" data-tab="accounts">کھاتے</button>
+  <button class="tab" data-tab="backup">بیک اپ</button>
+</nav>
+
+<main>
+  <section id="dashboard" class="page active">
+    <h2>کاروبار کا خلاصہ</h2>
+    <div class="stats">
+      <article><small>مصنوعات</small><strong id="statProducts">0</strong></article>
+      <article><small>کل اسٹاک (یونٹس)</small><strong id="statStock">0</strong></article>
+      <article><small>کل فروخت</small><strong id="statSales">Rs 0</strong></article>
+      <article><small>اندازاً منافع</small><strong id="statProfit">Rs 0</strong></article>
+      <article><small>کسٹمرز سے وصول ہونا</small><strong id="statReceivable">Rs 0</strong></article>
+      <article><small>کمپنی کو ادا کرنا</small><strong id="statPayable">Rs 0</strong></article>
+    </div>
+    <div class="notice">اہم: یہ ابتدائی آف لائن ورژن ہے۔ آپ کا ڈیٹا اسی موبائل/براؤزر میں محفوظ ہوگا۔ بیک اپ باقاعدگی سے ڈاؤن لوڈ کریں۔</div>
+    <h3>حالیہ سرگرمیاں</h3>
+    <div id="recent" class="table-wrap"></div>
+  </section>
+
+  <section id="products" class="page">
+    <h2>مصنوعات / مصالحہ شامل کریں</h2>
+    <form id="productForm" class="form-grid">
+      <label>مصالحہ کا نام<input name="name" required placeholder="مثلاً بریانی مصالحہ"></label>
+      <label>پیکنگ / یونٹ<input name="unit" value="کلو" required placeholder="کلو، پیکٹ، ڈبہ"></label>
+      <label>ابتدائی اسٹاک<input name="opening" type="number" min="0" step="0.01" value="0" required></label>
+      <label>ابتدائی فی یونٹ لاگت (روپے)<input name="cost" type="number" min="0" step="0.01" value="0" required></label>
+      <button class="primary" type="submit">مصنوعات محفوظ کریں</button>
+    </form>
+    <h3>مصنوعات کی فہرست</h3>
+    <div id="productsTable" class="table-wrap"></div>
+  </section>
+
+  <section id="purchase" class="page">
+    <h2>کمپنی سے خریداری درج کریں</h2>
+    <form id="purchaseForm" class="form-grid">
+      <label>کمپنی / سپلائر کا نام<input name="supplier" required placeholder="کمپنی کا نام"></label>
+      <label>مصالحہ منتخب کریں<select name="productId" id="purchaseProduct" required></select></label>
+      <label>مقدار<input name="qty" type="number" min="0.01" step="0.01" required></label>
+      <label>فی یونٹ خرید قیمت (روپے)<input name="cost" type="number" min="0" step="0.01" required></label>
+      <label>ابھی ادا کی گئی رقم (روپے)<input name="paid" type="number" min="0" step="0.01" value="0" required></label>
+      <label>تاریخ<input name="date" type="date" required></label>
+      <button class="primary" type="submit">خریداری محفوظ کریں</button>
+    </form>
+    <p class="hint">خریداری محفوظ کرنے پر اسٹاک بڑھے گا۔ بقایا رقم کمپنی کے کھاتے میں شامل ہوگی۔</p>
+    <h3>خریداری کی تفصیل</h3>
+    <div id="purchasesTable" class="table-wrap"></div>
+  </section>
+
+  <section id="sale" class="page">
+    <h2>فروخت درج کریں</h2>
+    <form id="saleForm" class="form-grid">
+      <label>کسٹمر کا نام<input name="customer" required placeholder="کسٹمر کا نام"></label>
+      <label>مصالحہ منتخب کریں<select name="productId" id="saleProduct" required></select></label>
+      <label>مقدار<input name="qty" type="number" min="0.01" step="0.01" required></label>
+      <label>فی یونٹ فروخت قیمت (روپے)<input name="price" type="number" min="0" step="0.01" required></label>
+      <label>وصول شدہ رقم (روپے)<input name="received" type="number" min="0" step="0.01" value="0" required></label>
+      <label>تاریخ<input name="date" type="date" required></label>
+      <button class="primary" type="submit">فروخت محفوظ کریں</button>
+    </form>
+    <p class="hint">فروخت پر اسٹاک کم ہوگا۔ اگر پوری رقم وصول نہ ہو تو باقی رقم کسٹمر کے ذمے رہے گی۔</p>
+    <h3>فروخت کی تفصیل</h3>
+    <div id="salesTable" class="table-wrap"></div>
+  </section>
+
+  <section id="accounts" class="page">
+    <h2>کسٹمر اور کمپنی کے کھاتے</h2>
+    <div class="two-col">
+      <form id="customerPaymentForm" class="panel">
+        <h3>کسٹمر سے رقم وصول کریں</h3>
+        <label>کسٹمر کا نام<input name="name" required></label>
+        <label>وصول شدہ رقم<input name="amount" type="number" min="0.01" step="0.01" required></label>
+        <label>تاریخ<input name="date" type="date" required></label>
+        <button class="primary">وصولی محفوظ کریں</button>
+      </form>
+      <form id="supplierPaymentForm" class="panel">
+        <h3>کمپنی کو ادائیگی کریں</h3>
+        <label>کمپنی / سپلائر کا نام<input name="name" required></label>
+        <label>ادا کی گئی رقم<input name="amount" type="number" min="0.01" step="0.01" required></label>
+        <label>تاریخ<input name="date" type="date" required></label>
+        <button class="primary">ادائیگی محفوظ کریں</button>
+      </form>
+    </div>
+    <h3>کسٹمرز کے بقایاجات</h3><div id="customerBalances" class="table-wrap"></div>
+    <h3>کمپنیوں کے بقایاجات</h3><div id="supplierBalances" class="table-wrap"></div>
+  </section>
+
+  <section id="backup" class="page">
+    <h2>ڈیٹا بیک اپ اور بحالی</h2>
+    <p>موبائل تبدیل ہونے یا براؤزر کا ڈیٹا صاف ہونے سے پہلے بیک اپ ڈاؤن لوڈ کریں۔</p>
+    <div class="actions">
+      <button id="exportBtn" class="primary" type="button">بیک اپ ڈاؤن لوڈ کریں</button>
+      <label class="file-button">بیک اپ فائل بحال کریں<input id="importFile" type="file" accept="application/json"></label>
+    </div>
+    <div class="notice">یہ ورژن ڈیٹا کو آن لائن اکاؤنٹ یا دوسرے موبائل کے ساتھ خودکار طور پر Sync نہیں کرتا۔</div>
+    <button id="resetBtn" class="danger" type="button">تمام ڈیٹا ختم کریں</button>
+  </section>
+</main>
+<footer>Masala Business Manager • ابتدائی ورژن</footer>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
